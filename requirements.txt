@@ -1,0 +1,5 @@
+# Versions below are the ones the automated tests were run with (Python 3.12).
+# Python 3.11 or 3.12 for Windows 10/11 is the safe choice.
+aiohttp==3.14.5
+PyATEMMax==1.0b9
+PySide6-Essentials==6.12.1

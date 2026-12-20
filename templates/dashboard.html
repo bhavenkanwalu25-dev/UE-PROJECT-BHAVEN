@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHAVEN OBS TALLY</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="mark">BHAVEN <span>OBS</span> TALLY</h1>
+      <p class="tag">Six observers, one switcher, no guessing who's live.</p>
+    </div>
+    <nav><a class="here" href="/">Live board</a><a href="/settings">Wire it up</a></nav>
+  </header>
+
+  <div id="banners" style="margin-top:16px"></div>
+
+  <section class="chips">
+    <div class="chip" id="chipAtem"><span class="dot"></span><div><b id="atemT">...</b><small id="atemS"></small></div></div>
+    <div class="chip" id="chipServer"><span class="dot"></span><div><b id="srvT">...</b><small id="srvS"></small></div></div>
+    <div class="chip" id="chipObs"><span class="dot"></span><div><b id="obsT">...</b><small id="obsS"></small></div></div>
+  </section>
+
+  <section class="hero">
+    <div class="screen pgm" id="scrPgm"><h2>On air</h2><div class="big" id="pgmBig">-</div><p id="pgmNote"></p></div>
+    <div class="screen pvw" id="scrPvw"><h2>Up next</h2><div class="big" id="pvwBig">-</div><p id="pvwNote"></p></div>
+  </section>
+
+  <section id="simBox" hidden class="panel">
+    <h2>Test drive</h2>
+    <p>You're flipping pretend buttons. Nothing here touches a real switcher.</p>
+    <div class="sim-pad" id="simPgm"></div>
+    <div class="sim-pad" id="simPvw"></div>
+    <div class="sim-pad"><button class="pink" id="simOff">Pretend the ATEM unplugged</button><button class="ghost" id="simOn">Plug it back in</button></div>
+  </section>
+
+  <section class="grid" id="cards"></section>
+
+  <p class="fine" id="boardFine">This board follows the selected switcher source. If an input is on both Program and Preview, Program wins. It cannot verify what the stream or recorder is actually sending.</p>
+</div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

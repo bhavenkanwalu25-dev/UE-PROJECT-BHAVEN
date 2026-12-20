@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wire it up - BHAVEN OBS TALLY</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="mark">BHAVEN <span>OBS</span> TALLY</h1>
+      <p class="tag">Tell it where the switcher lives and who sits where.</p>
+    </div>
+    <nav><a href="/">Live board</a><a class="here" href="/settings">Wire it up</a></nav>
+  </header>
+  <div id="banners" style="margin-top:16px"></div>
+
+  <section class="panel" style="margin-top:18px">
+    <h2>Switching source</h2>
+    <p>Read-only monitoring. The tally app never switches vMix or the ATEM.</p>
+    <div class="row">
+      <label>Tally source<select id="source"><option value="atem">ATEM</option><option value="vmix">vMix</option><option value="simulator">Simulator</option></select></label>
+    </div>
+    <div id="atemSettings">
+    <h3>ATEM connection</h3>
+    <div class="row">
+      <label>Where do tallies come from?
+        <select id="mode"><option value="real">My real ATEM</option><option value="simulator">Simulator (pretend, for testing)</option></select></label>
+      <label>ATEM IP address<input id="atemIp" placeholder="Enter or discover ATEM IP" inputmode="decimal"></label>
+      <label>Tally source<select id="me"><option value="1">M/E 1</option><option value="2">M/E 2</option><option value="3">M/E 3</option><option value="4">M/E 4</option></select></label>
+    </div>
+    <p style="margin:12px 0 0" id="atemLine"></p>
+    <p style="margin:10px 0 0"><button class="ghost" id="discoverAtem">Find ATEM on this LAN</button> <button class="ghost" id="reconnect">Reconnect to the ATEM</button></p><p class="muted">Discovery checks the local IPv4 /24 for the ATEM control port. If your network blocks this, enter the ATEM IP manually.</p>
+  </div>
+    <div id="vmixSettings">
+      <h3>vMix API connection</h3>
+      <div class="row">
+        <label>vMix PC IP / hostname<input id="vmixIp" placeholder="e.g. 192.168.1.100"></label>
+        <label>API port<input id="vmixPort" value="8088" inputmode="numeric"></label>
+        <label>Monitored bus<input id="vmixOutput" value="Main Mix (Program / Preview)" readonly></label>
+      </div>
+      <p class="muted"><strong>Important:</strong> This integration reads the standard vMix API main Program and Preview. It does not claim independent tally for Outputs 2–4. Those buses are not selectable here because the current API reader does not retrieve independent Program/Preview state for them.</p>
+      <p id="vmixLine"></p><div id="vmixInputs" class="muted"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Observer camera mapping</h2>
+    <p>ATEM mode: choose the physical ATEM input. vMix mode: enter the vMix input number or stable input key for the DeckLink capture carrying that observer feed. Use the input list above to identify the correct DeckLink source. Only these six mapped feeds can trigger tally. Graphics, VT and other unmapped inputs are ignored.</p>
+    <table><thead><tr><th>Observer</th><th>ATEM input</th><th>vMix input number / key</th><th>Camera name</th><th>PC label (optional)</th><th>Right now</th></tr></thead><tbody id="mapRows"></tbody></table>
+    <div id="dupMsg"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Connected observer reassignment</h2>
+    <p>Move a connected observer PC to another OBS identity without reinstalling the Observer app. The destination identity must be disconnected.</p>
+    <div class="row">
+      <label>Currently registered as<select id="assignFrom"><option>OBS1</option><option>OBS2</option><option>OBS3</option><option>OBS4</option><option>OBS5</option><option>OBS6</option></select></label>
+      <label>Reassign to<select id="assignTo"><option>OBS1</option><option>OBS2</option><option>OBS3</option><option>OBS4</option><option>OBS5</option><option>OBS6</option></select></label>
+      <button class="ghost" id="assignBtn">Reassign connected PC</button>
+    </div>
+    <p id="assignResult"></p>
+  </section>
+
+  <section class="panel">
+    <h2>The server</h2>
+    <p>Observer PCs discover this controller automatically on the same LAN. This PC's LAN address is detected automatically; you can override it if the PC has multiple network adapters.</p>
+    <div class="row">
+      <label>Listen on (bind address)<input id="bind" placeholder="0.0.0.0"></label>
+      <label>IP to show observers (empty = auto)<input id="adv" placeholder="auto-detect"></label>
+      <label>Port<input id="port" inputmode="numeric"></label>
+    </div>
+    <p style="margin:12px 0 0" id="srvLine"></p>
+    <p style="margin:10px 0 0"><button class="ghost" id="restart">Restart server</button></p>
+  </section>
+
+  <section class="panel">
+    <h2>Heartbeat</h2>
+    <p>How often observers say "still here", and how long silence is allowed before we call them gone.</p>
+    <div class="row">
+      <label>Every (seconds)<input id="hbI" inputmode="decimal"></label>
+      <label>Gone after (seconds)<input id="hbT" inputmode="decimal"></label>
+    </div>
+  </section>
+
+  <button class="red" id="save">Save it</button>
+  <div id="result"></div>
+</div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/settings.js"></script>
+</body>
+</html>
