@@ -1,3 +1,4 @@
+```yaml
 name: Build Bhaven OBS Tally Windows Applications
 
 on:
@@ -11,9 +12,11 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
@@ -25,17 +28,23 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -p "test_*.py"
 
-- name: Build applications
-  shell: pwsh
-  run: |
-    Write-Host "Current directory:"
-    Get-Location
-    Write-Host "Files in repository:"
-    Get-ChildItem -Force
-    if (!(Test-Path ".\build_windows.ps1")) {
-      throw "build_windows.ps1 not found in repository root"
-    }
-    .\build_windows.ps1
+      - name: Check project files
+        shell: pwsh
+        run: |
+          Write-Host "Current directory:"
+          Get-Location
+
+          Write-Host "Repository files:"
+          Get-ChildItem -Force
+
+          if (!(Test-Path ".\build_windows.ps1")) {
+            throw "ERROR: build_windows.ps1 was not found in the repository root."
+          }
+
+      - name: Build applications
+        shell: pwsh
+        run: |
+          .\build_windows.ps1
 
       - name: Upload build files
         uses: actions/upload-artifact@v4
@@ -43,3 +52,4 @@ jobs:
           name: BHAVEN-OBS-TALLY-WINDOWS-BUILD
           path: dist/
           if-no-files-found: error
+```
