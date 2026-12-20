@@ -1,54 +1,39 @@
+name: Bhaven OBS Tally Windows Build
 
-name: Build Bhaven OBS Tally Windows Applications
-
-on:
-  workflow_dispatch:
+on: [workflow_dispatch]
 
 permissions:
   contents: read
 
 jobs:
-  build-windows:
+  inspect:
     runs-on: windows-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-build.txt
-
-      - name: Check project files
+      - name: Show repository structure
         shell: pwsh
         run: |
           Write-Host "Repository root:"
           Get-Location
-          Write-Host "Build folder:"
-          Get-ChildItem .\build -Force
 
-          if (!(Test-Path ".\build\build_windows.ps1")) {
-            throw "build/build_windows.ps1 was not found."
+          Write-Host "Project files:"
+          Get-ChildItem -Force
+
+          Write-Host "Build folder contents:"
+          if (Test-Path ".\build") {
+            Get-ChildItem ".\build" -Force
           }
 
-      - name: Run tests
-        run: python -m unittest discover -s tests -t .
-
-      - name: Build applications
-        shell: pwsh
-        run: |
-          .\build\build_windows.ps1
-
-      - name: Upload build files
-        uses: actions/upload-artifact@v4
-        with:
-          name: BHAVEN-OBS-TALLY-WINDOWS-BUILD
-          path: dist/
-          if-no-files-found: error
-```
+          Write-Host "Checking build script:"
+          if (Test-Path ".\build\build_windows.ps1") {
+            Write-Host "FOUND: build\build_windows.ps1"
+          }
+          elseif (Test-Path ".\build_windows.ps1") {
+            Write-Host "FOUND: build_windows.ps1"
+          }
+          else {
+            Write-Host "BUILD SCRIPT NOT FOUND"
+          }
