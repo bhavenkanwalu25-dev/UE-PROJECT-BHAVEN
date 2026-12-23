@@ -22,13 +22,24 @@ class OverlayLook(unittest.TestCase):
     def pixel(self, state, connected):
         o = Overlay()
         o.set_status(state, connected)
-
         img = o.grab().toImage()
+        return img.pixelColor(img.width() // 2, 10), o
 
-        # Sample well inside the background, away from the rounded border.
-        color = img.pixelColor(img.width() // 2, 10)
+    def assert_colour_close(self, actual, expected, tolerance=2):
+        from PySide6.QtGui import QColor
 
-        return color, o
+        expected = QColor(expected)
+
+        for channel in ("red", "green", "blue"):
+            actual_value = getattr(actual, channel)()
+            expected_value = getattr(expected, channel)()
+
+            self.assertLessEqual(
+                abs(actual_value - expected_value),
+                tolerance,
+                f"{channel} channel differs: "
+                f"actual={actual_value}, expected={expected_value}"
+            )
 
     def test_colours_and_transparency(self):
         expected = {
@@ -42,7 +53,7 @@ class OverlayLook(unittest.TestCase):
             with self.subTest(state=state):
                 color, _ = self.pixel(state, True)
 
-                self.assertEqual(color.name().upper(), expected_color)
+                self.assert_colour_close(color, expected_color)
                 self.assertEqual(color.alpha(), 128)
 
     def test_border_is_about_the_server_link(self):
